@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import io
 import os
+import struct
 from datetime import datetime
 from typing import Any, Dict, List, Optional
 from xml.sax.saxutils import escape
@@ -55,6 +56,20 @@ def _build_table_style() -> TableStyle:
         ("TOPPADDING", (0, 1), (-1, -1), 5),
         ("BOTTOMPADDING", (0, 1), (-1, -1), 5),
     ])
+
+
+def _build_pdf_chart(
+    png_bytes: bytes,
+    max_width: float = 6.9 * inch,
+    max_height: float = 4.6 * inch,
+) -> Image:
+    """Builds a ReportLab Image scaled proportionally from the PNG's actual pixel dimensions."""
+    if len(png_bytes) >= 24 and png_bytes[:8] == b"\x89PNG\r\n\x1a\n":
+        px_w, px_h = struct.unpack(">II", png_bytes[16:24])
+        if px_w > 0 and px_h > 0:
+            scale = min(max_width / px_w, max_height / px_h)
+            return Image(io.BytesIO(png_bytes), width=px_w * scale, height=px_h * scale)
+    return Image(io.BytesIO(png_bytes), width=max_width, height=max_height, kind="proportional")
 
 
 def generate_pdf_report(
@@ -226,13 +241,13 @@ def generate_pdf_report(
     monthly_png = render_chart_png(
         "monthly_revenue", df, capabilities, currency_symbol=currency_symbol, precomputed_monthly=monthly
     )
-    story.append(Image(io.BytesIO(monthly_png), width=6.9 * inch, height=3.2 * inch))
+    story.append(_build_pdf_chart(monthly_png, max_width=6.9 * inch, max_height=3.6 * inch))
     story.append(Spacer(1, 6))
 
     orders_png = render_chart_png(
         "monthly_orders", df, capabilities, currency_symbol=currency_symbol, precomputed_monthly=monthly
     )
-    story.append(Image(io.BytesIO(orders_png), width=6.9 * inch, height=3.0 * inch))
+    story.append(_build_pdf_chart(orders_png, max_width=6.9 * inch, max_height=3.6 * inch))
     story.append(Spacer(1, 6))
 
     months_data = monthly.get("months", [])
@@ -258,13 +273,13 @@ def generate_pdf_report(
     prod_png = render_chart_png(
         "product_performance", df, capabilities, currency_symbol=currency_symbol, top_n=10, precomputed_products=products
     )
-    story.append(Image(io.BytesIO(prod_png), width=6.9 * inch, height=3.2 * inch))
+    story.append(_build_pdf_chart(prod_png, max_width=6.9 * inch, max_height=4.8 * inch))
     story.append(Spacer(1, 6))
 
     cat_png = render_chart_png(
         "category_revenue", df, capabilities, currency_symbol=currency_symbol, precomputed_products=products
     )
-    story.append(Image(io.BytesIO(cat_png), width=6.4 * inch, height=3.1 * inch))
+    story.append(_build_pdf_chart(cat_png, max_width=6.8 * inch, max_height=3.6 * inch))
     story.append(Spacer(1, 6))
 
     top_prods = products.get("top_10_by_revenue", [])
@@ -290,7 +305,7 @@ def generate_pdf_report(
         city_png = render_chart_png(
             "city_sales", df, capabilities, currency_symbol=currency_symbol, precomputed_cities=cities
         )
-        story.append(Image(io.BytesIO(city_png), width=6.9 * inch, height=3.1 * inch))
+        story.append(_build_pdf_chart(city_png, max_width=6.9 * inch, max_height=4.6 * inch))
         story.append(Spacer(1, 6))
 
         c_rows = [["Rank", "City", "Orders", "Units Sold", "Revenue", "Share"]]
@@ -316,7 +331,7 @@ def generate_pdf_report(
     dist_png = render_chart_png(
         "revenue_distribution", df, capabilities, currency_symbol=currency_symbol
     )
-    story.append(Image(io.BytesIO(dist_png), width=6.8 * inch, height=3.1 * inch))
+    story.append(_build_pdf_chart(dist_png, max_width=6.9 * inch, max_height=3.6 * inch))
     story.append(Spacer(1, 8))
 
     if insights:
