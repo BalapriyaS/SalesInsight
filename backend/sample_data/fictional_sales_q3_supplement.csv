@@ -1,0 +1,24 @@
+Order ID,Order Date,Product,Category,Quantity,Unit Price,City
+DEMO-2001,2026-07-03,27-Inch 4K Monitor,Electronics,6,429.00,New York
+DEMO-2002,2026-07-06,Ergonomic Task Chair,Office Furniture,5,349.00,San Francisco
+DEMO-2003,2026-07-10,Wireless Mechanical Keyboard,Accessories,10,129.00,Austin
+DEMO-2004,2026-07-14,Noise-Canceling Headset,Audio,7,219.00,Seattle
+DEMO-2005,2026-07-18,USB-C Docking Station,Accessories,8,179.00,Chicago
+DEMO-2006,2026-07-22,Thunderbolt NVMe SSD 2TB,Storage,5,215.00,Boston
+DEMO-2007,2026-07-26,Standing Desk Converter,Office Furniture,4,259.00,Denver
+DEMO-2008,2026-07-30,Smart Conference Speaker,Audio,5,299.00,New York
+DEMO-2009,2026-08-03,27-Inch 4K Monitor,Electronics,8,429.00,San Francisco
+DEMO-2010,2026-08-07,Ergonomic Task Chair,Office Furniture,7,349.00,Austin
+DEMO-2011,2026-08-11,Laptop Riser Aluminum,Accessories,15,59.00,Seattle
+DEMO-2012,2026-08-15,LED Desk Lamp Pro,Lighting,12,74.00,Chicago
+DEMO-2013,2026-08-19,Laser Monochrome Printer,Electronics,3,389.00,New York
+DEMO-2014,2026-08-23,Acoustic Desk Divider,Office Furniture,6,145.00,Boston
+DEMO-2015,2026-08-27,Webcam 1080p Studio,Accessories,9,89.00,Austin
+DEMO-2016,2026-09-02,27-Inch 4K Monitor,Electronics,9,429.00,New York
+DEMO-2017,2026-09-06,Ergonomic Task Chair,Office Furniture,8,349.00,Seattle
+DEMO-2018,2026-09-10,Noise-Canceling Headset,Audio,10,219.00,San Francisco
+DEMO-2019,2026-09-14,Thunderbolt NVMe SSD 2TB,Storage,8,215.00,Chicago
+DEMO-2020,2026-09-18,Wireless Mechanical Keyboard,Accessories,11,129.00,Austin
+DEMO-2021,2026-09-22,Smart Conference Speaker,Audio,6,299.00,Boston
+DEMO-2022,2026-09-26,USB-C Docking Station,Accessories,9,179.00,New York
+DEMO-2023,2026-09-30,Standing Desk Converter,Office Furniture,5,259.00,Denver

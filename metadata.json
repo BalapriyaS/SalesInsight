@@ -1,0 +1,6 @@
+{
+  "name": "SalesInsight",
+  "description": "Sales Data Analysis & Business Intelligence Dashboard powered by Python, Flask, Pandas, NumPy, and Matplotlib.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
